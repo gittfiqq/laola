@@ -1,0 +1,482 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>For my favorite person ♡</title>
+    <meta name="description" content="A little personal website made with love.">
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,500;0,600;1,500;1,600&display=swap" rel="stylesheet">
+
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+    <!-- NAVIGATION -->
+    <header class="navbar">
+        <a href="#home" class="logo">my favorite person <span>♡</span></a>
+
+        <button class="menu-toggle" id="menuToggle" aria-label="Toggle navigation">☰</button>
+
+        <nav id="navMenu">
+            <a href="#home">Home</a>
+            <a href="#about">About</a>
+            <a href="#memories">Memories</a>
+            <a href="#foodies">Foodies</a>
+            <a href="#datePlan">Date plan</a>
+            <a href="#quiz">Little Quiz</a>
+        </nav>
+
+        <a href="#letter" class="nav-button">For you ♡</a>
+    </header>
+
+
+    <!-- HERO -->
+    <main>
+    <section class="hero section-container" id="home">
+
+        <div class="hero-text">
+            <span class="eyebrow">A LITTLE GIFT FOR YOU ✿</span>
+
+            <h1>
+                Hey, <em>beautiful!</em><br>
+                This little corner<br>
+                is all yours.
+            </h1>
+
+            <p>
+                I made something special.
+                A few memories, little surprises,
+                and some words I wanted you to see.
+            </p>
+
+            <a href="#about" class="primary-button">
+                Let's explore ♡
+            </a>
+        </div>
+
+        <div class="hero-art">
+            <div class="hero-photo">
+                <img src="images/photo%206.jpg" alt="A special memory">
+                <span class="photo-sticker">♡</span>
+            </div>
+
+            <div class="floating-note note-one">made with love ✿</div>
+            <div class="floating-note note-two">you are special!</div>
+        </div>
+
+    </section>
+
+
+    <!-- INTRO / FUN FACTS -->
+    <section class="intro section-container" id="about">
+
+        <div class="section-title">
+            <span class="eyebrow">A LITTLE ABOUT YOU</span>
+            <h2>Things that make you <em>you.</em></h2>
+            <p>A collection of little things I find wonderful about you.</p>
+        </div>
+
+        <div class="facts-grid">
+
+            <article class="fact-card pink-card">
+                <span class="fact-icon">🌷</span>
+                <h3>Your favorite flower</h3>
+                <p>Replace with her favorite flower.</p>
+            </article>
+
+            <article class="fact-card peach-card">
+                <span class="fact-icon">☕</span>
+                <h3>Your favorite drink</h3>
+                <p>Replace with her favorite drink.</p>
+            </article>
+
+            <article class="fact-card green-card">
+                <span class="fact-icon">🎧</span>
+                <h3>Your favorite music</h3>
+                <p>Replace with her favorite song.</p>
+            </article>
+
+        </div>
+
+    </section>
+
+
+    <!-- LETTER -->
+    <section class="letter-section section-container" id="letter">
+
+        <div class="section-title">
+            <span class="eyebrow">SOMETHING I WANT TO SAY</span>
+            <h2>A little letter, <em>just for you.</em></h2>
+            <p>There are some words waiting inside this envelope.</p>
+        </div>
+
+        <button class="envelope-button" id="envelopeButton"
+                aria-label="Open your letter" aria-expanded="false"
+                aria-controls="letterMessageWrap">
+            <div class="envelope" id="envelope">
+                <div class="letter-paper">
+                    <span>To my favorite person ♡</span>
+                    <span class="letter-hint">Open me...</span>
+                </div>
+                <div class="envelope-back"></div>
+                <div class="envelope-flap"></div>
+                <div class="envelope-front"></div>
+                <div class="envelope-heart">♥</div>
+            </div>
+        </button>
+
+        <p class="envelope-caption" id="envelopeCaption">
+            Tap the envelope to open it ♡
+        </p>
+
+        <div class="letter-message-wrap" id="letterMessageWrap" aria-hidden="true">
+            <div class="letter-message-clip">
+                <div class="letter-message" id="letterMessage">
+                    <span class="eyebrow">A NOTE FROM ME</span>
+                    <h3>Dear you,</h3>
+                    <p>
+                        I just want you to know that you make ordinary
+                        moments feel a little more special.
+
+                        Thank you for being yourself, for your smile,
+                        and for all the little things that make you wonderful.
+
+                        I hope this little website makes you smile today.
+                    </p>
+                    <p class="signature">With love, always ♡</p>
+                </div>
+            </div>
+        </div>
+
+    </section>
+
+
+    <!-- MEMORIES -->
+    <section class="memories section-container" id="memories">
+
+        <div class="section-title">
+            <span class="eyebrow">OUR LITTLE WORLD</span>
+            <h2>Little moments, <em>big memories.</em></h2>
+            <p>Some moments deserve to stay forever.</p>
+        </div>
+
+        <div class="memory-grid">
+            <button class="memory-card" data-caption="A memory I'll always cherish ♡">
+                <img src="images/photo%201.jpg" alt="Memory one">
+                <span>One of my favorites ♡</span>
+            </button>
+
+            <button class="memory-card" data-caption="A memory I'll always cherish ♡">
+                <img src="images/photo%202.jpg" alt="Memory one">
+                <span>One of my favorites ♡</span>
+            </button>
+            
+            <button class="memory-card" data-caption="A memory I'll always cherish ♡">
+                <img src="images/photo%203.jpg" alt="Memory one">
+                <span>One of my favorites ♡</span>
+            </button>
+
+            <button class="memory-card" data-caption="A memory I'll always cherish ♡">
+                <img src="images/photo%204.jpg" alt="Memory one">
+                <span>One of my favorites ♡</span>
+            </button>
+
+            <button class="memory-card" data-caption="Some moments are simply unforgettable.">
+                <img src="images/photo%205.jpg" alt="Memory two">
+                <span>A beautiful moment ✿</span>
+            </button>
+
+            <button class="memory-card" data-caption="Here's to more little adventures together.">
+                <img src="images/photo%207.jpg" alt="Memory three">
+                <span>More memories to come</span>
+            </button>
+            
+            <button class="memory-card" data-caption="Here's to more little adventures together.">
+                <img src="images/photo%208.jpg" alt="Memory three">
+                <span>More memories to come</span>
+            </button>
+
+            <button class="memory-card" data-caption="Here's to more little adventures together.">
+                <img src="images/photo%209.jpg" alt="Memory three">
+                <span>More memories to come</span>
+            </button>
+
+           <button class="memory-card" data-caption="Here's to more little adventures together.">
+                <img src="images/photo%2010.jpg" alt="Memory three">
+                <span>More memories to come</span>
+            </button>
+        </div>
+
+        <div class="lightbox" id="lightbox" hidden>
+            <button class="lightbox-close" id="lightboxClose" aria-label="Close">×</button>
+            <img id="lightboxImage" src="" alt="Selected memory">
+            <p id="lightboxCaption"></p>
+        </div>
+
+    </section>
+
+    <!-- FOODIES -->
+    <section class="foodies-section section-container" id="foodies">
+
+        <div class="section-title">
+            <span class="eyebrow">OUR NEXT FOOD ADVENTURE</span>
+            <h2>Foodies <em>♡</em></h2>
+            <p>Five places saved on Google Maps for us to explore.</p>
+        </div>
+
+        <div class="foodies-carousel">
+            <div class="foodies-slider" id="foodiesSlider" tabindex="0"
+                 role="region" aria-label="Foodie places"
+                 aria-roledescription="carousel">
+
+                <article class="foodie-slide" aria-label="1 of 5"
+                         data-date-idea="Share a couple of dishes, trade favorite bites, then take a relaxed walk nearby.">
+                    <div class="foodie-card">
+                        <div class="foodie-art" aria-hidden="true">🥢</div>
+                        <div class="foodie-copy">
+                            <span class="foodie-location">JAKAL · YOGYAKARTA</span>
+                            <h3>Waroeng Yanto Jakal</h3>
+                            <p>A Chinese restaurant around the Jakal area. Check Google Maps for its latest hours, reviews, and directions.</p>
+                            <a class="foodie-map-link" href="https://maps.app.goo.gl/pZc3QVzhT2tNuCVo6"
+                               target="_blank" rel="noopener noreferrer">
+                                Open in Google Maps ↗
+                            </a>
+                        </div>
+                    </div>
+                </article>
+
+                <article class="foodie-slide" aria-label="2 of 5"
+                         data-date-idea="Try a dish neither of you has had before, and leave plenty of time to talk.">
+                    <div class="foodie-card">
+                        <div class="foodie-art" aria-hidden="true">🍳</div>
+                        <div class="foodie-copy">
+                            <span class="foodie-location">YOGYAKARTA</span>
+                            <h3>Vindoty's Kitchen and Lab</h3>
+                            <p>A kitchen-and-dining spot from our saved list. Open its Maps listing for the current menu, hours, and route.</p>
+                            <a class="foodie-map-link" href="https://maps.app.goo.gl/4fRhNbijpYY91McNA"
+                               target="_blank" rel="noopener noreferrer">
+                                Open in Google Maps ↗
+                            </a>
+                        </div>
+                    </div>
+                </article>
+
+                <article class="foodie-slide" aria-label="3 of 5"
+                         data-date-idea="Pick one familiar favorite each, then choose something new to share.">
+                    <div class="foodie-card">
+                        <div class="foodie-art" aria-hidden="true">🍜</div>
+                        <div class="foodie-copy">
+                            <span class="foodie-location">YOGYAKARTA</span>
+                            <h3>Tio Ciu Chinese Bang Sinyo</h3>
+                            <p>A Chinese-food stop saved on Maps. Check the listing for up-to-date visitor reviews, hours, and directions.</p>
+                            <a class="foodie-map-link" href="https://maps.app.goo.gl/AYw9LCeHJwwchuoC9"
+                               target="_blank" rel="noopener noreferrer">
+                                Open in Google Maps ↗
+                            </a>
+                        </div>
+                    </div>
+                </article>
+
+                <article class="foodie-slide" aria-label="4 of 5"
+                         data-date-idea="Enjoy an unhurried bebek dinner, then take a little stroll around Seturan.">
+                    <div class="foodie-card">
+                        <div class="foodie-art" aria-hidden="true">🦆</div>
+                        <div class="foodie-copy">
+                            <span class="foodie-location">SETURAN · YOGYAKARTA</span>
+                            <h3>Bebek Disko Seturan</h3>
+                            <p>A Seturan food spot known by its name for bebek dishes. Use Maps to check today's menu and opening hours.</p>
+                            <a class="foodie-map-link" href="https://maps.app.goo.gl/bi3CAPkpEtwr9yLW6"
+                               target="_blank" rel="noopener noreferrer">
+                                Open in Google Maps ↗
+                            </a>
+                        </div>
+                    </div>
+                </article>
+
+                <article class="foodie-slide" aria-label="5 of 5"
+                         data-date-idea="Share some sate, take a few cute photos together, and finish with a drink or dessert.">
+                    <div class="foodie-card">
+                        <div class="foodie-art" aria-hidden="true">🍢</div>
+                        <div class="foodie-copy">
+                            <span class="foodie-location">YOGYAKARTA</span>
+                            <h3>Sate Ratu</h3>
+                            <p>A satay spot saved for a future food outing. Visit its Maps listing for current hours, reviews, and directions.</p>
+                            <a class="foodie-map-link" href="https://maps.app.goo.gl/8RoQxDfoCtx1bBog7"
+                               target="_blank" rel="noopener noreferrer">
+                                Open in Google Maps ↗
+                            </a>
+                        </div>
+                    </div>
+                </article>
+
+            </div>
+
+            <div class="foodies-controls">
+                <button class="foodies-arrow" id="foodiesPrev" type="button"
+                        aria-label="Previous place">←</button>
+                <span id="foodiesStatus" aria-live="polite">1 / 5</span>
+                <button class="foodies-arrow" id="foodiesNext" type="button"
+                        aria-label="Next place">→</button>
+            </div>
+        </div>
+
+    </section>
+
+    <!-- DATE PLAN -->
+    <section class="date-plan-section section-container" id="datePlan">
+
+        <div class="section-title">
+            <span class="eyebrow">A LITTLE PLAN FOR US</span>
+            <h2>Our next <em>date?</em></h2>
+            <p>Pick a place from our Foodies list and reveal a little date idea.</p>
+        </div>
+
+        <div class="date-plan-card">
+            <form class="date-plan-form" id="datePlanForm">
+                <div class="date-plan-fields">
+                    <div class="date-plan-field">
+                        <label for="datePlace">Choose a place</label>
+                        <select id="datePlace" name="datePlace" required>
+                            <option value="" selected disabled>Choose one of our saved places</option>
+                        </select>
+                    </div>
+                    <div class="date-plan-field">
+                        <label for="dateDay">Choose a day</label>
+                        <input id="dateDay" name="dateDay" type="date" required>
+                    </div>
+                    <div class="date-plan-field">
+                        <label for="dateTime">Choose a time</label>
+                        <input id="dateTime" name="dateTime" type="time" required>
+                    </div>
+                    <div class="date-plan-field">
+                        <label for="dateDressCode">Dress code</label>
+                        <select id="dateDressCode" name="dateDressCode" required>
+                            <option value="" selected disabled>Choose a style</option>
+                            <option>Casual &amp; cute</option>
+                            <option>Smart casual</option>
+                            <option>Dress up a little</option>
+                            <option>Whatever feels comfortable</option>
+                        </select>
+                    </div>
+                </div>
+                <button class="primary-button" type="submit">
+                    Plan our date ♡
+                </button>
+            </form>
+
+            <div class="date-plan-result" id="datePlanResult" aria-live="polite" hidden>
+                <span class="eyebrow">YOUR DATE IDEA</span>
+                <h3 id="datePlanPlace"></h3>
+                <p class="date-plan-meta" id="datePlanSchedule"></p>
+                <p class="date-plan-meta" id="datePlanDressCode"></p>
+                <p id="datePlanIdea"></p>
+                <a class="foodie-map-link" id="datePlanMapLink"
+                   href="#" target="_blank" rel="noopener noreferrer">
+                    Open in Google Maps ↗
+                </a>
+            </div>
+        </div>
+
+    </section>
+
+
+    <!-- QUIZ -->
+    <section class="quiz-section section-container" id="quiz">
+
+        <div class="section-title">
+            <span class="eyebrow">TIME TO PLAY</span>
+            <h2>A little <em>quiz!</em></h2>
+            <p>Let's see if you know the answers.</p>
+        </div>
+
+        <div class="quiz-card" id="quizCard">
+
+            <span class="quiz-progress" id="quizProgress">QUESTION 1 OF 3</span>
+
+            <h3 id="quizQuestion">What makes you smile the most?</h3>
+
+            <div class="quiz-options" id="quizOptions"></div>
+
+            <p class="quiz-feedback" id="quizFeedback" aria-live="polite"></p>
+
+            <button class="primary-button" id="nextQuestion" hidden>
+                Next question →
+            </button>
+
+        </div>
+
+    </section>
+
+    <!-- FINAL SURPRISE -->
+    <section class="surprise-section section-container">
+
+        <span class="eyebrow">ONE LAST LITTLE THING</span>
+
+        <h2>Before you go...</h2>
+
+        <p>
+            I saved one more little surprise.
+            Are you ready?
+        </p>
+
+        <button class="primary-button" id="surpriseButton">
+            Reveal my surprise ✨
+        </button>
+
+        <div class="surprise-message" id="surpriseMessage" hidden>
+            <span class="surprise-heart">♡</span>
+            <h3>You are someone's favorite person.</h3>
+            <p>And I hope you never forget how wonderful you are.</p>
+        </div>
+
+<div class="compliment-box">
+
+    <h3>Feeling a little bored, Laola? 🥺</h3>
+
+    <p>Click this button. I have something to tell you.</p>
+
+    <button class="primary-button" id="complimentButton">
+        Tell me something ♡
+    </button>
+
+    <p class="compliment-text" id="complimentText"></p>
+
+</div>
+
+    </section>
+
+    </main>
+
+
+    <!-- FOOTER -->
+    <footer>
+        <p>Made with lots of love <span>♥</span></p>
+        <p class="footer-small">A little corner of happiness. © <span id="year"></span></p>
+    </footer>
+
+<!-- BACKGROUND MUSIC PLAYER -->
+
+<audio id="backgroundMusic" loop preload="none">
+    <source src="audio/The%20Carpenters%20-%20Close%20To%20You.mp3" type="audio/mpeg">
+</audio>
+
+<button class="music-toggle" id="musicToggle"
+        type="button" aria-label="Play background music"
+        aria-pressed="false">
+
+    <span id="musicIcon">♫</span>
+    <span id="musicLabel">Play music</span>
+
+</button>
+
+<p class="music-notice" id="musicNotice" aria-live="polite"></p>
+
+    <script src="script.js"></script>
+
+</body>
+</html>
