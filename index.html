@@ -16,6 +16,37 @@
 
 <body>
 
+    <!-- ===== EDIT CONTENT: WELCOME SCREEN ===== -->
+    <!-- Change the welcome title, prompt, placeholder, and button text here. -->
+    <div class="welcome-overlay" id="welcomeOverlay" role="dialog" aria-modal="true" aria-labelledby="welcomeTitle">
+        <form class="welcome-card" id="welcomeForm">
+            <span class="welcome-sparkle" aria-hidden="true">✦</span>
+            <span class="eyebrow">A LITTLE SOMETHING FOR YOU</span>
+            <h2 id="welcomeTitle">Before we begin...</h2>
+            <p>What should I call you?</p>
+            <label class="visually-hidden" for="visitorNameInput">Your name</label>
+            <input id="visitorNameInput" name="visitorName" type="text" maxlength="24" placeholder="Type your name here" autocomplete="given-name" required>
+            <button class="primary-button" type="submit">Open my little world ♡</button>
+            <small>Made with love, just for you.</small>
+        </form>
+    </div>
+
+    <!-- ===== EDIT CONTENT: RELATIONSHIP STATUS GATE ===== -->
+    <div class="welcome-overlay status-overlay" id="statusOverlay" role="dialog" aria-modal="true" aria-labelledby="statusTitle" aria-hidden="true" inert>
+        <div class="welcome-card status-card">
+            <span class="welcome-sparkle" aria-hidden="true">♡</span>
+            <span class="eyebrow">ONE VERY IMPORTANT QUESTION</span>
+            <h2 id="statusTitle">Before you enter...</h2>
+            <p>What's your relationship status?</p>
+            <div class="status-options" id="statusOptions">
+                <button class="status-choice status-taken" id="takenButton" type="button">1. TAKEN <span aria-hidden="true">❤️</span></button>
+                <button class="status-choice status-single" id="singleButton" type="button">2. SINGLE <span aria-hidden="true">🥲</span></button>
+            </div>
+            <p class="status-feedback" id="statusFeedback" aria-live="polite">Choose wisely. This is important. 👀</p>
+            <small>There is definitely a correct answer. ♡</small>
+        </div>
+    </div>
+
     <!-- NAVIGATION -->
     <header class="navbar">
         <a href="#home" class="logo">my favorite person <span>♡</span></a>
@@ -29,13 +60,15 @@
             <a href="#foodies">Foodies</a>
             <a href="#datePlan">Date plan</a>
             <a href="#quiz">Little Quiz</a>
+            <a href="#internship">Internship</a>
         </nav>
 
         <a href="#letter" class="nav-button">For you ♡</a>
     </header>
 
 
-    <!-- HERO -->
+    <!-- ===== EDIT CONTENT: HOME / HERO ===== -->
+    <!-- Change the main greeting, introduction, button label, and hero image here. -->
     <main>
     <section class="hero section-container" id="home">
 
@@ -43,7 +76,7 @@
             <span class="eyebrow">A LITTLE GIFT FOR YOU ✿</span>
 
             <h1>
-                Hey, <em>beautiful!</em><br>
+                Hey, <em id="visitorGreeting">beautiful</em>!<br>
                 This little corner<br>
                 is all yours.
             </h1>
@@ -72,7 +105,8 @@
     </section>
 
 
-    <!-- INTRO / FUN FACTS -->
+    <!-- ===== EDIT CONTENT: ABOUT / FUN FACTS ===== -->
+    <!-- Change the three fact titles and descriptions here. -->
     <section class="intro section-container" id="about">
 
         <div class="section-title">
@@ -81,26 +115,55 @@
             <p>A collection of little things I find wonderful about you.</p>
         </div>
 
-        <div class="facts-grid">
-
-            <article class="fact-card pink-card">
-                <span class="fact-icon">🌷</span>
-                <h3>Your favorite flower</h3>
-                <p>Replace with her favorite flower.</p>
+        <!-- EDIT THESE 10 ABOUT CARDS: replace each image path, title, and description. -->
+        <div class="photo-carousel about-carousel" aria-label="About photo gallery">
+            <button class="gallery-arrow gallery-prev" type="button" aria-label="Previous About photos">←</button>
+            <div class="about-gallery gallery-track" id="aboutTrack" tabindex="0" role="region" aria-label="Ten things about you. Swipe or use the arrows to browse." aria-roledescription="carousel">
+            <article class="about-card">
+                <img src="images/photo%201.jpg" alt="Your favorite flower" loading="lazy">
+                <div class="about-card-copy"><h3>Your favorite flower</h3><p>Write a little description here.</p></div>
             </article>
-
-            <article class="fact-card peach-card">
-                <span class="fact-icon">☕</span>
-                <h3>Your favorite drink</h3>
-                <p>Replace with her favorite drink.</p>
+            <article class="about-card">
+                <img src="images/photo%202.jpg" alt="Your favorite drink" loading="lazy">
+                <div class="about-card-copy"><h3>Your favorite drink</h3><p>Write a little description here.</p></div>
             </article>
-
-            <article class="fact-card green-card">
-                <span class="fact-icon">🎧</span>
-                <h3>Your favorite music</h3>
-                <p>Replace with her favorite song.</p>
+            <article class="about-card">
+                <img src="images/photo%203.jpg" alt="Your favorite music" loading="lazy">
+                <div class="about-card-copy"><h3>Your favorite music</h3><p>Write a little description here.</p></div>
             </article>
-
+            <article class="about-card">
+                <img src="images/photo%204.jpg" alt="A little thing you love" loading="lazy">
+                <div class="about-card-copy"><h3>A little thing you love</h3><p>Write a little description here.</p></div>
+            </article>
+            <article class="about-card">
+                <img src="images/photo%205.jpg" alt="Your happiest place" loading="lazy">
+                <div class="about-card-copy"><h3>Your happiest place</h3><p>Write a little description here.</p></div>
+            </article>
+            <article class="about-card">
+                <img src="images/photo%207.jpg" alt="Your favorite memory" loading="lazy">
+                <div class="about-card-copy"><h3>Your favorite memory</h3><p>Write a little description here.</p></div>
+            </article>
+            <article class="about-card">
+                <img src="images/photo%208.jpg" alt="Something that makes you smile" loading="lazy">
+                <div class="about-card-copy"><h3>Something that makes you smile</h3><p>Write a little description here.</p></div>
+            </article>
+            <article class="about-card">
+                <img src="images/photo%209.jpg" alt="Your little dream" loading="lazy">
+                <div class="about-card-copy"><h3>Your little dream</h3><p>Write a little description here.</p></div>
+            </article>
+            <article class="about-card">
+                <img src="images/photo%2010.jpg" alt="Your favorite outfit" loading="lazy">
+                <div class="about-card-copy"><h3>Your favorite outfit</h3><p>Write a little description here.</p></div>
+            </article>
+            <article class="about-card">
+                <img src="images/intern%201.jpeg" alt="One thing that makes you special" loading="lazy">
+                <div class="about-card-copy"><h3>One thing that makes you special</h3><p>Write a little description here.</p></div>
+            </article>
+            </div>
+            <button class="gallery-arrow gallery-next" type="button" aria-label="Next About photos">→</button>
+        </div>
+        <div class="gallery-meta">
+            <span class="gallery-counter" aria-live="polite">01 / 10</span>
         </div>
 
     </section>
@@ -165,7 +228,9 @@
             <p>Some moments deserve to stay forever.</p>
         </div>
 
-        <div class="memory-grid">
+        <div class="photo-carousel memory-carousel" aria-label="Memory photo gallery">
+            <button class="gallery-arrow gallery-prev" type="button" aria-label="Previous memory photos">←</button>
+            <div class="memory-grid gallery-track" id="memoryTrack" tabindex="0" role="region" aria-label="Memory photos. Swipe or use the arrows to browse." aria-roledescription="carousel">
             <button class="memory-card" data-caption="A memory I'll always cherish ♡">
                 <img src="images/photo%201.jpg" alt="Memory one">
                 <span>One of my favorites ♡</span>
@@ -210,12 +275,11 @@
                 <img src="images/photo%2010.jpg" alt="Memory three">
                 <span>More memories to come</span>
             </button>
+            </div>
+            <button class="gallery-arrow gallery-next" type="button" aria-label="Next memory photos">→</button>
         </div>
-
-        <div class="lightbox" id="lightbox" hidden>
-            <button class="lightbox-close" id="lightboxClose" aria-label="Close">×</button>
-            <img id="lightboxImage" src="" alt="Selected memory">
-            <p id="lightboxCaption"></p>
+        <div class="gallery-meta">
+            <span class="gallery-counter" aria-live="polite">01 / 09</span>
         </div>
 
     </section>
@@ -327,7 +391,8 @@
 
     </section>
 
-    <!-- DATE PLAN -->
+    <!-- ===== EDIT CONTENT: DATE PLAN ===== -->
+    <!-- Change visible labels and explanatory text here. Keep form IDs and option values used by JavaScript. -->
     <section class="date-plan-section section-container" id="datePlan">
 
         <div class="section-title">
@@ -385,34 +450,121 @@
     </section>
 
 
-    <!-- QUIZ -->
+    <!-- QUIZ — ten thoughtful, open-ended questions -->
     <section class="quiz-section section-container" id="quiz">
-
         <div class="section-title">
-            <span class="eyebrow">TIME TO PLAY</span>
-            <h2>A little <em>quiz!</em></h2>
-            <p>Let's see if you know the answers.</p>
+            <span class="eyebrow">A LITTLE HEART-TO-HEART</span>
+            <h2>A letter from <em>Laola.</em></h2>
+            <p>Ten questions, your honest answers, and a little letter made from your words. Take your time. ♡</p>
         </div>
-
         <div class="quiz-card" id="quizCard">
-
-            <span class="quiz-progress" id="quizProgress">QUESTION 1 OF 3</span>
-
-            <h3 id="quizQuestion">What makes you smile the most?</h3>
-
-            <div class="quiz-options" id="quizOptions"></div>
-
-            <p class="quiz-feedback" id="quizFeedback" aria-live="polite"></p>
-
-            <button class="primary-button" id="nextQuestion" hidden>
-                Next question →
-            </button>
-
+            <div class="quiz-flow" id="quizFlow">
+                <div class="quiz-progress-row">
+                    <span class="quiz-progress" id="quizProgress">QUESTION 1 OF 10</span>
+                    <span class="quiz-saved-note" id="quizSavedNote">Your answers save as you go ♡</span>
+                </div>
+                <div class="quiz-progress-track" aria-hidden="true"><span id="quizProgressFill"></span></div>
+                <p class="quiz-question-kicker" id="quizQuestionKicker">A LITTLE MOMENT TO THINK</p>
+                <h3 id="quizQuestion">What is one little thing that can make your day better?</h3>
+                <p class="quiz-prompt-hint">There are no right or wrong answers. Write as much or as little as you want.</p>
+                <textarea class="quiz-answer-input" id="quizAnswer" rows="7" placeholder="Take your time... tell me what's on your mind ♡"></textarea>
+                <div class="quiz-navigation">
+                    <button class="quiz-text-button" id="quizBack" type="button" disabled>← Previous</button>
+                    <button class="primary-button" id="nextQuestion" type="button">Next question →</button>
+                </div>
+            </div>
+            <div class="quiz-review" id="quizReview" hidden>
+                <span class="quiz-progress">A MOMENT TO LOOK BACK</span>
+                <h3>Every answer, in your own words. ♡</h3>
+                <p class="quiz-review-intro">Read through your answers below. You can edit any of them before turning everything into your letter.</p>
+                <div class="quiz-review-list" id="quizReviewList"></div>
+                <div class="quiz-navigation">
+                    <button class="quiz-text-button" id="quizReviewBack" type="button">← Back to questions</button>
+                    <button class="primary-button" id="quizFinish" type="button">Make my letter ♡</button>
+                </div>
+            </div>
+            <article class="quiz-letter" id="quizLetter" hidden>
+                <div class="quiz-letter-paper" id="quizLetterPaper">
+                    <span class="quiz-letter-eyebrow">A LITTLE KEEPSAKE</span>
+                    <h3>A LETTER FROM LAOLA</h3>
+                    <p class="quiz-letter-subtitle">Everything I wanted to tell you ♡</p>
+                    <p class="quiz-letter-opening">A little collection of thoughts, memories, hopes, and everything you wanted to put into words.</p>
+                    <div class="quiz-letter-answers" id="quizLetterAnswers"></div>
+                    <div class="quiz-letter-closing">
+                        <span class="quiz-letter-heart">♡</span>
+                        <p>Thank you for sharing these little pieces of your heart with me. I hope you always make room for your own dreams, give yourself credit for how far you've come, and remember that your words and feelings matter.</p>
+                        <p>Keep this letter as a reminder of this moment, and of all the lovely chapters still waiting for you.</p>
+                        <strong>With all my love, always. ♡</strong>
+                    </div>
+                </div>
+                <div class="quiz-letter-actions">
+                    <button class="primary-button" id="quizPrint" type="button">Save letter as PDF ↓</button>
+                    <button class="quiz-text-button" id="quizEditAnswers" type="button">Edit my answers</button>
+                    <button class="quiz-text-button" id="quizStartOver" type="button">Start a new letter</button>
+                </div>
+                <p class="quiz-pdf-note">Choose “Save as PDF” in the print window to keep your letter.</p>
+            </article>
         </div>
-
     </section>
 
-    <!-- FINAL SURPRISE -->
+    <!-- ===== EDIT CONTENT: INTERNSHIP DIARY ===== -->
+    <!-- Change the heading, intro, 10 image paths, alt text, captions, reflection, and sign-off here. -->
+    <!-- Keep internshipTrack, internshipCounter, internshipDots, and slider classes unchanged. -->
+    <section class="internship-section section-container" id="internship">
+        <div class="internship-heading">
+            <span class="eyebrow">A CHAPTER WORTH REMEMBERING</span>
+            <h2>Internship <em>diary.</em></h2>
+            <p class="internship-intro">
+               Ten little moments, countless lessons, and a journey worth remembering.
+               Behind every photo is a story of courage, hard work, new experiences,
+               and little victories. Each one captures a part of how far you've come
+               and the person you've grown to become. I hope these memories remind you
+               of how much you've accomplished and how beautifully you've made this chapter
+               your own. ♡
+            </p>
+        </div>
+
+        <div class="photo-carousel internship-slider" aria-label="Internship photo gallery">
+            <button class="gallery-arrow gallery-prev internship-prev" type="button" aria-label="Previous photos">←</button>
+            <div class="internship-track gallery-track" id="internshipTrack" tabindex="0" aria-label="Swipe or use arrow keys to browse internship photos">
+                <figure class="internship-photo"><img src="images/intern%201.jpeg" alt="Internship memory 1" loading="lazy"><figcaption>Iya-iya tau cantik</figcaption></figure>
+                <figure class="internship-photo"><img src="images/intern%202.jpeg" alt="Internship memory 2" loading="lazy"><figcaption>Cocok jadi penunggu gudang</figcaption></figure>
+                <figure class="internship-photo"><img src="images/intern%203.jpeg" alt="Internship memory 3" loading="lazy"><figcaption>Rawrrrr</figcaption></figure>
+                <figure class="internship-photo"><img src="images/intern%204.jpeg" alt="Internship memory 4" loading="lazy"><figcaption>Profile picture >26's</figcaption></figure>
+                <figure class="internship-photo"><img src="images/intern%205.jpeg" alt="Internship memory 5" loading="lazy"><figcaption>Go away VIRUS!!!</figcaption></figure>
+                <figure class="internship-photo"><img src="images/intern%206.jpeg" alt="Internship memory 6" loading="lazy"><figcaption>Finding my way</figcaption></figure>
+                <figure class="internship-photo"><img src="images/intern%207.jpeg" alt="Internship memory 7" loading="lazy"><figcaption>It's called drug dealer</figcaption></figure>
+                <figure class="internship-photo"><img src="images/intern%208.jpeg" alt="Internship memory 8" loading="lazy"><figcaption>Boleh juga nih</figcaption></figure>
+                <figure class="internship-photo"><img src="images/intern%209.jpeg" alt="Internship memory 9" loading="lazy"><figcaption>LAPER WOY!!!</figcaption></figure>
+                <figure class="internship-photo"><img src="images/intern%2010.jpeg" alt="Internship memory 10" loading="lazy"><figcaption>Gue lagi gawe, Lu lagi apa?</figcaption></figure>
+            </div>
+            <button class="gallery-arrow gallery-next internship-next" type="button" aria-label="Next photos">→</button>
+        </div>
+        <div class="gallery-meta internship-slider-meta"><span id="internshipCounter" class="gallery-counter" aria-live="polite">01 / 10</span></div>
+
+        <article class="internship-reflection">
+            <span class="eyebrow">A NOTE TO YOURSELF</span>
+            <h3>More than just <em>work experience.</em></h3>
+            <p>
+                This chapter is a reminder of just how strong you are.
+                Through every challenge, every long day, and every new experience,
+                you kept showing up and giving your best. I hope you realize how much
+                courage it takes to step into something unfamiliar, keep learning, and never stop growing.
+                <br></br>
+                I'm so proud of everything you've accomplished. You may have had difficult
+                days, moments of doubt, and times when things weren't easy, but you made
+                it through them all. Every little step brought you closer to the person you're becoming.
+                <br></br>
+                Never forget how capable, resilient, and wonderful you are.
+                You did it, Laola, and I hope you give yourself the same appreciation
+                that I have for you. You deserve to be proud of yourself. ♡
+            </p>
+            <span class="internship-signoff">One chapter finished. So many more to come. ♡</span>
+        </article>
+    </section>
+
+    <!-- ===== EDIT CONTENT: FINAL SURPRISE ===== -->
+    <!-- Change the closing message and compliment wording here. Keep element IDs unchanged. -->
     <section class="surprise-section section-container">
 
         <span class="eyebrow">ONE LAST LITTLE THING</span>
@@ -430,8 +582,9 @@
 
         <div class="surprise-message" id="surpriseMessage" hidden>
             <span class="surprise-heart">♡</span>
-            <h3>You are someone's favorite person.</h3>
-            <p>And I hope you never forget how wonderful you are.</p>
+            <h3 id="surpriseGreeting">You are someone's favorite person.</h3>
+            <p id="surprisePersonalMessage">And I hope you never forget how wonderful you are.</p>
+            <p class="surprise-signoff">A little reminder, whenever you need it. ♡</p>
         </div>
 
 <div class="compliment-box">
@@ -453,13 +606,15 @@
     </main>
 
 
-    <!-- FOOTER -->
+    <!-- ===== EDIT CONTENT: FOOTER ===== -->
+    <!-- Change footer wording here. Keep the year span ID. -->
     <footer>
         <p>Made with lots of love <span>♥</span></p>
         <p class="footer-small">A little corner of happiness. © <span id="year"></span></p>
     </footer>
 
-<!-- BACKGROUND MUSIC PLAYER -->
+<!-- ===== EDIT CONTENT: BACKGROUND MUSIC ===== -->
+<!-- To change the song, replace the audio file path below; keep the audio element ID. -->
 
 <audio id="backgroundMusic" loop preload="none">
     <source src="audio/The%20Carpenters%20-%20Close%20To%20You.mp3" type="audio/mpeg">
