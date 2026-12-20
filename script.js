@@ -7,12 +7,14 @@ const menuToggle = document.getElementById("menuToggle");
 const navMenu = document.getElementById("navMenu");
 
 menuToggle.addEventListener("click", () => {
-    navMenu.classList.toggle("active");
+    const isOpen = navMenu.classList.toggle("active");
+    menuToggle.setAttribute("aria-expanded", String(isOpen));
 });
 
 document.querySelectorAll("#navMenu a").forEach(link => {
     link.addEventListener("click", () => {
         navMenu.classList.remove("active");
+        menuToggle.setAttribute("aria-expanded", "false");
     });
 });
 
@@ -73,12 +75,12 @@ function setupPhotoCarousel(root, trackSelector, cardSelector, counterSelector) 
     if (!track || !cards.length) return;
 
     const update = () => {
-        const trackCenter = track.getBoundingClientRect().left + track.clientWidth / 2;
+        const trackLeft = track.getBoundingClientRect().left;
         let active = 0;
         let nearest = Infinity;
         cards.forEach((card, index) => {
             const rect = card.getBoundingClientRect();
-            const distance = Math.abs((rect.left + rect.width / 2) - trackCenter);
+            const distance = Math.abs(rect.left - (trackLeft + 12));
             if (distance < nearest) { nearest = distance; active = index; }
         });
         if (counter) counter.textContent =
@@ -427,108 +429,6 @@ surpriseButton.addEventListener("click", () => {
 });
 
 
-/* =================================
-   LAOLA BACKGROUND MUSIC
-================================= */
-
-const backgroundMusic =
-    document.getElementById("backgroundMusic");
-
-const musicToggle =
-    document.getElementById("musicToggle");
-
-const musicIcon =
-    document.getElementById("musicIcon");
-
-const musicLabel =
-    document.getElementById("musicLabel");
-
-const musicNotice =
-    document.getElementById("musicNotice");
-
-const musicPreferenceKey = "backgroundMusicEnabled";
-let musicIsPlaying = false;
-let musicPlayPending = false;
-let musicPlayRequestId = 0;
-
-function updateMusicPlayer(isPlaying) {
-    musicIsPlaying = isPlaying;
-    musicToggle.classList.toggle("playing", isPlaying);
-    musicIcon.textContent = "♫";
-    musicLabel.textContent = isPlaying ? "Pause music" : "Play music";
-    musicToggle.setAttribute("aria-pressed", String(isPlaying));
-    musicToggle.setAttribute(
-        "aria-label",
-        isPlaying ? "Pause background music" : "Play background music"
-    );
-}
-
-function saveMusicPreference(isPlaying) {
-    try {
-        localStorage.setItem(musicPreferenceKey, String(isPlaying));
-    } catch (error) {
-        console.error("Could not save music preference:", error);
-    }
-}
-
-async function playBackgroundMusic(isAutoResume = false) {
-    const requestId = ++musicPlayRequestId;
-    musicPlayPending = true;
-
-    try {
-        await backgroundMusic.play();
-        if (requestId !== musicPlayRequestId) {
-            return false;
-        }
-
-        musicPlayPending = false;
-        updateMusicPlayer(true);
-        musicNotice.textContent = "Now playing for Laola ♡";
-        return true;
-    } catch (error) {
-        if (requestId !== musicPlayRequestId) {
-            return false;
-        }
-
-        musicPlayPending = false;
-        updateMusicPlayer(false);
-        musicNotice.textContent = isAutoResume
-            ? "Tap Play music to resume; your browser blocked autoplay."
-            : "Oops! Please check your music file 🎵";
-        console.error("Music playback failed:", error);
-        return false;
-    }
-}
-
-musicToggle.addEventListener("click", async () => {
-    if (musicIsPlaying) {
-        backgroundMusic.pause();
-        updateMusicPlayer(false);
-        saveMusicPreference(false);
-        musicNotice.textContent = "Music paused ♡";
-        return;
-    }
-
-    if (musicPlayPending) {
-        backgroundMusic.pause();
-        musicPlayRequestId++;
-        musicPlayPending = false;
-    }
-
-    if (await playBackgroundMusic()) {
-        saveMusicPreference(true);
-    }
-});
-
-try {
-    if (localStorage.getItem(musicPreferenceKey) === "true") {
-        playBackgroundMusic(true);
-    }
-} catch (error) {
-    console.error("Could not read music preference:", error);
-}
-
-
 /* LAOLA SEQUENTIAL COMPLIMENTS */
 
 const compliments = [
@@ -612,7 +512,7 @@ complimentButton.addEventListener("click", () => {
 
 
 /* =================================
-   LAOLA STAGE 3 — MUSIC FADE
+   BACKGROUND MUSIC
 ================================= */
 
 (() => {
@@ -623,6 +523,7 @@ complimentButton.addEventListener("click", () => {
     const notice = document.getElementById("musicNotice");
     if (!audio || !toggle || !icon || !label || !notice) return;
 
+    const preferenceKey = "backgroundMusicEnabled";
     const targetVolume = 0.85;
     let fadeTimer = null;
     let playing = false;
@@ -632,7 +533,6 @@ complimentButton.addEventListener("click", () => {
     const updateButton = state => {
         playing = state;
         toggle.classList.toggle("playing", state);
-        icon.textContent = "♫";
         label.textContent = state ? "Pause music" : "Play music";
         toggle.setAttribute("aria-pressed", String(state));
         toggle.setAttribute("aria-label", state ? "Pause background music" : "Play background music");
@@ -661,39 +561,45 @@ complimentButton.addEventListener("click", () => {
         audio.volume = 0;
         try {
             await audio.play();
-            if (thisRequest !== request) return;
+            if (thisRequest !== request) return false;
             pending = false;
             updateButton(true);
             notice.textContent = "Now playing for Laola ♡";
             fadeTo(targetVolume);
-            try { localStorage.setItem("backgroundMusicEnabled", "true"); } catch (_) {}
+            try { localStorage.setItem(preferenceKey, "true"); } catch (_) {}
+            return true;
         } catch (error) {
-            if (thisRequest !== request) return;
+            if (thisRequest !== request) return false;
             pending = false;
             updateButton(false);
             notice.textContent = automatic
                 ? "Tap Play music to resume; your browser blocked autoplay."
                 : "Oops! Please check your music file 🎵";
+            console.error("Music playback failed:", error);
+            return false;
         }
     };
 
+    const pause = () => {
+        request += 1;
+        pending = false;
+        fadeTo(0, () => audio.pause());
+        updateButton(false);
+        notice.textContent = "Music paused ♡";
+        try { localStorage.setItem(preferenceKey, "false"); } catch (_) {}
+    };
+
     toggle.addEventListener("click", () => {
-        if (playing || pending) {
-            request += 1;
-            pending = false;
-            fadeTo(0, () => audio.pause());
-            updateButton(false);
-            notice.textContent = "Music paused ♡";
-            try { localStorage.setItem("backgroundMusicEnabled", "false"); } catch (_) {}
-        } else {
-            play(false);
-        }
+        if (playing || pending) pause();
+        else play(false);
     });
 
+    window.playBackgroundMusic = play;
+    window.pauseBackgroundMusic = pause;
     audio.volume = 0;
     updateButton(false);
     try {
-        if (localStorage.getItem("backgroundMusicEnabled") === "true") play(true);
+        if (localStorage.getItem(preferenceKey) === "true") play(true);
     } catch (_) {}
 })();
 
